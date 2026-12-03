@@ -181,7 +181,7 @@ def main():
     X_test_clean  = [clean_text(t) for t in test_texts]
     print(f"   Hoàn thành làm sạch 50,000 văn bản trong {time.time() - t0:.2f}s", flush=True)
 
-    print("\n>>> BƯỚC 3, 4, 5: CHẠY 3 THÍ NGHIỆM THEO SLIDE 82, 88-95...", flush=True)
+    print("\n>>> BƯỚC 3, 4, 5: CHẠY 3 THÍ NGHIỆM", flush=True)
     
     # Định nghĩa 3 cách trích xuất đặc trưng:
     experiments = [
@@ -218,10 +218,6 @@ def main():
     for r in results:
         print(f"{r['name']:<40} | {r['vocab_size']:<12,d} | {r['total_time']:<14.2f} | {r['accuracy']:<14.2f} | {r['macro_f1']:<14.2f}", flush=True)
     print("="*85, flush=True)
-
-    print("\n[Nhận xét dựa trên kết quả thực nghiệm & Slide bài giảng]:", flush=True)
-    print("1. Chuyển từ BoW sang TF-IDF giúp giảm độ thiên lệch do độ dài văn bản, nâng cao hiệu năng.", flush=True)
-    print("2. Bổ sung Bigram (n-gram) giúp mô hình nắm bắt được các cụm từ ngữ cảnh (ví dụ: 'not good', 'very great'), nâng cao độ chính xác.", flush=True)
 
     # Lưu bảng kết quả và mô hình
     save_results(results)
