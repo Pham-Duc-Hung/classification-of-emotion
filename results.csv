@@ -1,4 +1,4 @@
 ﻿Phương pháp đặc trưng,Mô hình,Từ vựng,Thời gian (s),Accuracy (%),Macro-F1 (%)
-1. BoW (CountVectorizer),Linear SVM,72857,54.67,83.39,83.39
-2. TF-IDF (TfidfVectorizer),Linear SVM,72857,8.70,86.60,86.60
-3. TF-IDF + Bigram (ngram_range=(1, 2))",Linear SVM,1751018,29.33,88.74,88.74
+1. BoW (CountVectorizer),Linear SVM,72857,50.05,83.39,83.39
+2. TF-IDF (TfidfVectorizer),Linear SVM,72857,8.99,86.60,86.60
+"3. TF-IDF + Bigram (ngram_range=(1, 2))",Linear SVM,1751018,27.18,88.74,88.74

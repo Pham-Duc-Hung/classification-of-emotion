@@ -9,35 +9,22 @@ from load_data import DATA_DIR
 
 
 def clean_text(text: str) -> str:
-    """
-    Làm sạch văn bản đầu vào trước khi trích xuất đặc trưng.
-    Hàm này được thiết kế để truyền vào CountVectorizer hoặc TfidfVectorizer
-    qua tham số `preprocessor=clean_text`.
-    
-    Các bước xử lý:
-      1. Chuyển văn bản về chữ thường (lowercase)
-      2. Loại bỏ các thẻ HTML (ví dụ: <br />, <b>, <p>...)
-      3. Loại bỏ URLs nếu có
-      4. Loại bỏ các ký tự đặc biệt, dấu câu, giữ lại các chữ cái tiếng Anh và khoảng trắng
-      5. Chuẩn hóa khoảng trắng (loại bỏ nhiều dấu cách liên tiếp và khoảng trắng ở 2 đầu)
-    """
     if not isinstance(text, str):
         return ""
 
-    # 1. Chuyển thành chữ thường
+    # Chuyển thành chữ thường
     text = text.lower()
 
-    # 2. Xóa các thẻ HTML (rất phổ biến trong tập IMDB, ví dụ: <br />, <a href=...>)
+    # Xóa các thẻ HTML
     text = re.sub(r'<[^>]+>', ' ', text)
 
-    # 3. Xóa đường dẫn URL (nếu có)
+    # Xóa đường dẫn URL (nếu có)
     text = re.sub(r'https?://\S+|www\.\S+', ' ', text)
 
-    # 4. Loại bỏ các ký tự không phải chữ cái a-z (dấu câu, ký hiệu đặc biệt, chữ số)
-    # Lưu ý: Giữ lại ký tự khoảng trắng
+    # Loại bỏ các ký tự không phải chữ cái a-z (dấu câu, ký hiệu đặc biệt, chữ số)
     text = re.sub(r'[^a-z\s]', ' ', text)
 
-    # 5. Loại bỏ khoảng trắng thừa
+    # Loại bỏ khoảng trắng thừa
     text = re.sub(r'\s+', ' ', text).strip()
 
     return text

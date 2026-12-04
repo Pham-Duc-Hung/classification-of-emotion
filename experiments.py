@@ -46,7 +46,6 @@ def run_single_experiment(name, vectorizer, X_train, y_train, X_test, y_test):
     print(f"   Thời gian vector hóa: {vec_time:.2f}s", flush=True)
 
     # 2. Huấn luyện mô hình Linear SVM
-    # Sử dụng dual=False (primal) giúp hội tụ nhanh chóng, chuẩn xác cả với số đếm (BoW) và số thực (TF-IDF)
     t0 = time.time()
     print("-> Đang huấn luyện Linear SVM (LinearSVC)...", flush=True)
     clf = LinearSVC(dual=False, random_state=42, max_iter=2000)
